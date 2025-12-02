@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heyue | 和悦 - AI Care Companion for Your Aging Loved Ones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-cream: #FDF8F3;
+            --color-warm-white: #FFFBF7;
+            --color-sage: #8BA888;
+            --color-sage-light: #E8F0E7;
+            --color-sage-dark: #5C7A59;
+            --color-terracotta: #C4846C;
+            --color-terracotta-light: #F5E6E0;
+            --color-charcoal: #2D3436;
+            --color-warm-gray: #6B6B6B;
+            --color-gold: #C9A962;
+            --font-display: 'Noto Serif SC', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-cream);
+            color: var(--color-charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(253, 248, 243, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(139, 168, 136, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--color-sage-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-chinese {
+            font-size: 1.25rem;
+            opacity: 0.7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-charcoal);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-sage-dark);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 168, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 168, 136, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-sage-dark);
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid var(--color-sage);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-sage-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 8rem 4rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(ellipse at center, rgba(139, 168, 136, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--color-sage-light);
+            color: var(--color-sage-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--color-charcoal);
+        }
+
+        .hero h1 span {
+            color: var(--color-sage-dark);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-warm-gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(139, 168, 136, 0.2);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--color-sage-dark);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-warm-gray);
+            margin-top: 0.25rem;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(139, 168, 136, 0.2);
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            padding: 3rem 4rem;
+            background: var(--color-warm-white);
+            border-top: 1px solid rgba(139, 168, 136, 0.1);
+            border-bottom: 1px solid rgba(139, 168, 136, 0.1);
+        }
+
+        .trust-bar-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--color-warm-gray);
+            font-size: 0.9rem;
+        }
+
+        .trust-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--color-sage-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .trust-icon svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--color-sage-dark);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            font-weight: 600;
+            color: var(--color-charcoal);
+            margin-bottom: 1.25rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--color-warm-gray);
+            line-height: 1.7;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--color-warm-white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(139, 168, 136, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(139, 168, 136, 0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-sage-light) 0%, rgba(139, 168, 136, 0.2) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--color-sage-dark);
+        }
+
+        .feature-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--color-charcoal);
+        }
+
+        .feature-desc {
+            color: var(--color-warm-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-sage-light) 100%);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-sage) 0%, var(--color-terracotta) 100%);
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-sage-dark);
+            box-shadow: 0 10px 40px rgba(139, 168, 136, 0.2);
+            border: 3px solid var(--color-sage);
+        }
+
+        .step-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-charcoal);
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: var(--color-warm-gray);
+            line-height: 1.6;
+        }
+
+        /* Emotional Care Section */
+        .emotional-care {
+            background: var(--color-charcoal);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emotional-care::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(139, 168, 136, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .emotional-care .section-label {
+            color: var(--color-gold);
+        }
+
+        .emotional-care .section-title {
+            color: white;
+        }
+
+        .emotional-care .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .care-content {
+            padding-right: 2rem;
+        }
+
+        .care-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .care-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.25rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .care-list li:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--color-sage);
+        }
+
+        .care-list-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .care-list-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: white;
+        }
+
+        .care-list-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .care-list-content p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+        }
+
+        .care-image {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+        }
+
+        .care-image img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Caregiver App Section */
+        .caregiver-app {
+            background: var(--color-warm-white);
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .app-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-image img {
+            max-width: 500px;
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(139, 168, 136, 0.2);
+        }
+
+        .app-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .app-feature {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(139, 168, 136, 0.1);
+        }
+
+        .app-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-sage-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .app-feature-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--color-sage-dark);
+        }
+
+        .app-feature h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--color-charcoal);
+        }
+
+        .app-feature p {
+            font-size: 0.85rem;
+            color: var(--color-warm-gray);
+        }
+
+        /* Testimonials - Scrolling */
+        .testimonials {
+            background: var(--color-cream);
+            overflow: hidden;
+        }
+
+        .testimonial-track-wrapper {
+            overflow: hidden;
+            margin: 0 -4rem;
+            padding: 2rem 0;
+        }
+
+        .testimonial-track {
+            display: flex;
+            gap: 2rem;
+            animation: scroll 40s linear infinite;
+            width: max-content;
+        }
+
+        .testimonial-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 168, 136, 0.1);
+            position: relative;
+            min-width: 400px;
+            max-width: 400px;
+            flex-shrink: 0;
+        }
+
+        .testimonial-card.featured {
+            border-color: var(--color-sage);
+            box-shadow: 0 10px 40px rgba(139, 168, 136, 0.15);
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--color-sage-light);
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--color-charcoal);
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(139, 168, 136, 0.1);
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-charcoal);
+        }
+
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--color-warm-gray);
+        }
+
+        /* Pricing */
+        .pricing {
+            background: linear-gradient(180deg, var(--color-warm-white) 0%, var(--color-cream) 100%);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 2px solid rgba(139, 168, 136, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-sage);
+            transform: scale(1.05);
+            box-shadow: 0 25px 80px rgba(139, 168, 136, 0.2);
+        }
+
+        .pricing-card.featured .pricing-badge {
+            display: inline-block;
+            background: var(--color-sage);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-name {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--color-charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-sage-dark);
+            margin: 1rem 0;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--color-warm-gray);
+        }
+
+        .pricing-desc {
+            font-size: 0.9rem;
+            color: var(--color-warm-gray);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(139, 168, 136, 0.1);
+            font-size: 0.9rem;
+            color: var(--color-charcoal);
+        }
+
+        .pricing-features li::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            background: var(--color-sage-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235C7A59' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            flex-shrink: 0;
+        }
+
+        .pricing-card .btn-primary,
+        .pricing-card .btn-secondary {
+            width: 100%;
+            display: block;
+            text-align: center;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-sage-dark) 0%, var(--color-sage) 50%, var(--color-terracotta) 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .cta-section .btn-primary {
+            background: white;
+            color: var(--color-sage-dark);
+        }
+
+        .cta-section .btn-secondary {
+            border-color: white;
+            color: white;
+        }
+
+        .cta-section .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-charcoal);
+            color: white;
+            padding: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--color-gold);
+        }
+
+        .footer-column a {
+            display: block;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-legal a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            margin-left: 2rem;
+        }
+
+        .footer-legal a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 7rem 2rem 3rem;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+
+            .care-grid,
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .testimonial-card {
+                min-width: 320px;
+                max-width: 320px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: center;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .app-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-legal a {
+                margin-left: 0;
+                margin-right: 1rem;
+            }
+
+            .testimonial-card {
+                min-width: 280px;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">Heyue <span class="logo-chinese">和悦</span></a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#caregivers">For Caregivers</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#" class="btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">AI Care Companion</div>
+            <h1>Let her have the <span>best care</span>, even when you can't be there</h1>
+            <p class="hero-subtitle">Heyue is the AI companion designed to keep your aging loved ones emotionally supported, cognitively engaged, and safely connected—while giving you peace of mind across any distance.</p>
+            <div class="hero-cta">
+                <a href="#" class="btn-primary">Start Free Trial</a>
+                <a href="#" class="btn-secondary">Watch Demo</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Reduction in loneliness</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">23%</div>
+                    <div class="stat-label">Improved sleep quality</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">12%</div>
+                    <div class="stat-label">Better emotional stability</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="images/hero.png" alt="Elderly woman smiling at Heyue companion device in warm living room">
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="trust-bar-content">
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <span>HIPAA Compliant</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <span>Trusted by 50+ Care Facilities</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <span>4.9/5 Caregiver Rating</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <span>Multilingual Support</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <span>24/7 Support</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <div class="section-label">Features</div>
+            <h2 class="section-title">Thoughtful care, intelligently delivered</h2>
+            <p class="section-subtitle">Heyue combines advanced AI with deep cultural understanding to provide companionship that feels genuinely human.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </div>
+                <h3 class="feature-title">Emotional Intelligence</h3>
+                <p class="feature-desc">Our Optimal Care Algorithm continuously monitors emotional states through voice analysis, detecting subtle changes in mood and intervening with personalized comfort—music, memories, or gentle conversation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <h3 class="feature-title">Proactive Companionship</h3>
+                <p class="feature-desc">Heyue doesn't wait to be called. She initiates conversations, shares memories, suggests activities, and provides the consistent presence that reduces feelings of isolation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </div>
+                <h3 class="feature-title">Wellness Monitoring</h3>
+                <p class="feature-desc">Track sleep patterns, emotional stability, cognitive engagement, and daily activity levels. Receive weekly reports with actionable insights about your loved one's wellbeing.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                </div>
+                <h3 class="feature-title">Memory Bridge</h3>
+                <p class="feature-desc">Automatically displays family photos, shares updates from loved ones, and helps maintain cognitive connections through nostalgic content tailored to their history.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"></path><line x1="12" y1="2" x2="12" y2="9"></line><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line><line x1="1" y1="18" x2="3" y2="18"></line><line x1="21" y1="18" x2="23" y2="18"></line><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line><line x1="23" y1="22" x2="1" y2="22"></line><polyline points="8 6 12 2 16 6"></polyline></svg>
+                </div>
+                <h3 class="feature-title">Sundown Support</h3>
+                <p class="feature-desc">Specialized care for the difficult "in-between hours." Heyue recognizes sundown syndrome patterns and provides enhanced emotional support during vulnerable times.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </div>
+                <h3 class="feature-title">Smart Notifications</h3>
+                <p class="feature-desc">Our intelligent filtering ensures you receive updates at optimal times, reducing caregiver anxiety while keeping you informed about what truly matters.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <div class="section-label">How It Works</div>
+            <h2 class="section-title">Simple setup, immediate connection</h2>
+            <p class="section-subtitle">Heyue arrives ready to care. Just plug in and connect—no technical expertise required.</p>
+        </div>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 class="step-title">Personalize</h3>
+                <p class="step-desc">Tell us about your loved one—their favorite songs, cherished memories, daily routines, and what brings them comfort.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3 class="step-title">Connect</h3>
+                <p class="step-desc">Plug in Heyue, connect to WiFi, and download the Caregiver app. Setup takes less than 10 minutes.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 class="step-title">Learn</h3>
+                <p class="step-desc">Heyue learns your loved one's patterns, preferences, and emotional rhythms, becoming more personalized each day.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3 class="step-title">Care</h3>
+                <p class="step-desc">Receive weekly wellness reports, recommended visit times, and peace of mind knowing they're never truly alone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotional Care Section -->
+    <section class="emotional-care">
+        <div class="care-grid">
+            <div class="care-content">
+                <div class="section-label">Optimal Care Algorithm</div>
+                <h2 class="section-title">Emotional care, optimized for wellbeing</h2>
+                <p class="section-subtitle">Our proprietary algorithm analyzes voice patterns, behavioral data, and emotional indicators to deliver precisely timed interventions that stabilize mood and promote cognitive health.</p>
+                <ul class="care-list">
+                    <li>
+                        <div class="care-list-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                        </div>
+                        <div class="care-list-content">
+                            <h4>Deep Needs Analysis</h4>
+                            <p>Understanding the unspoken needs behind every conversation—validation, security, connection.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="care-list-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div class="care-list-content">
+                            <h4>Optimal Timing</h4>
+                            <p>Recommends the best times for family visits and calls based on emotional state patterns.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="care-list-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <div class="care-list-content">
+                            <h4>Protective Filtering</h4>
+                            <p>Shields families from distressing moments while ensuring they receive meaningful updates.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="care-list-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        </div>
+                        <div class="care-list-content">
+                            <h4>Continuous Improvement</h4>
+                            <p>Every interaction makes Heyue more attuned to your loved one's unique emotional landscape.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="care-image">
+                <img src="images/product.png" alt="Heyue Porduct">
+            </div>
+        </div>
+    </section>
+
+    <!-- Caregiver App Section -->
+    <section class="caregiver-app" id="caregivers">
+        <div class="app-grid">
+            <div class="app-image">
+                <img src="images/hands.png" alt="Heyue Hands">
+            </div>
+            <div class="app-content">
+                <div class="section-label">For Caregivers</div>
+                <h2 class="section-title">Stay connected from anywhere in the world</h2>
+                <p class="section-subtitle">The Heyue Caregiver app gives you real-time insights into your loved one's emotional wellbeing, with actionable recommendations to strengthen your bond—even across time zones.</p>
+                <div class="app-features">
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </div>
+                        <h4>Weekly Reports</h4>
+                        <p>Emotional stability scores, sleep quality, and engagement levels</p>
+                    </div>
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                        <h4>Visit Recommendations</h4>
+                        <p>AI-suggested optimal times for calls and visits</p>
+                    </div>
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        </div>
+                        <h4>Photo Sharing</h4>
+                        <p>Send photos directly to their Heyue display</p>
+                    </div>
+                    <div class="app-feature">
+                        <div class="app-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        </div>
+                        <h4>Smart Alerts</h4>
+                        <p>Filtered notifications that respect your schedule</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials - Scrolling -->
+    <section class="testimonials">
+        <div class="section-header">
+            <div class="section-label">Testimonials</div>
+            <h2 class="section-title">Families trust Heyue</h2>
+            <p class="section-subtitle">Hear from caregivers who found peace of mind with Heyue.</p>
+        </div>
+        <div class="testimonial-track-wrapper">
+            <div class="testimonial-track">
+                <!-- First set of testimonials -->
+                <div class="testimonial-card featured">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The weekly reports showed Mom's sleep quality improved 23% in just three months. The blue line kept climbing steadily—it was such a relief to see her doing better, even from across the ocean. I finally felt like I could breathe again.</p>
+                    <div class="testimonial-author">
+                        <img src="images/meiling.png" alt="Lin Mei-Ling" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Lin Mei-Ling</h4>
+                            <p>Daughter, Boston</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Heyue recommended the perfect time to visit—Saturday afternoon. When I arrived, Dad was in such good spirits. It felt like the best visit we'd had in years.</p>
+                    <div class="testimonial-author">
+                        <img src="images/michael.png" alt="Michael C." class="author-avatar">
+                        <div class="author-info">
+                            <h4>Michael C.</h4>
+                            <p>Son, San Francisco</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">I used to get calls at 4 AM when Mom was upset. Now Heyue helps her through those moments with her favorite songs and photos. I can finally sleep—and so can she.</p>
+                    <div class="testimonial-author">
+                        <img src="images/sarah.png" alt="Sarah W." class="author-avatar">
+                        <div class="author-info">
+                            <h4>Sarah W.</h4>
+                            <p>Daughter, New York</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">My mother always seemed happy when I called. Heyue told me she was doing well, that her emotional stability had improved. I trusted the data. It gave me permission to focus on my own family.</p>
+                    <div class="testimonial-author">
+                        <img src="images/jennifer.png" alt="Jennifer L." class="author-avatar">
+                        <div class="author-info">
+                            <h4>Jennifer L.</h4>
+                            <p>Daughter, Seattle</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The smart notifications are a game-changer. I only get alerts when something truly matters, not every small fluctuation. It reduced my anxiety by at least half.</p>
+                    <div class="testimonial-author">
+                        <img src="images/michael.png" alt="David K." class="author-avatar">
+                        <div class="author-info">
+                            <h4>David K.</h4>
+                            <p>Son, Chicago</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Duplicate set for seamless loop -->
+                <div class="testimonial-card featured">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The weekly reports showed Mom's sleep quality improved 23% in just three months. The blue line kept climbing steadily—it was such a relief to see her doing better, even from across the ocean. I finally felt like I could breathe again.</p>
+                    <div class="testimonial-author">
+                        <img src="images/meiling.png" alt="Lin Mei-Ling" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Lin Mei-Ling</h4>
+                            <p>Daughter, Boston</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Heyue recommended the perfect time to visit—Saturday afternoon. When I arrived, Dad was in such good spirits. It felt like the best visit we'd had in years.</p>
+                    <div class="testimonial-author">
+                        <img src="images/michael.png" alt="Michael C." class="author-avatar">
+                        <div class="author-info">
+                            <h4>Michael C.</h4>
+                            <p>Son, San Francisco</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">I used to get calls at 4 AM when Mom was upset. Now Heyue helps her through those moments with her favorite songs and photos. I can finally sleep—and so can she.</p>
+                    <div class="testimonial-author">
+                        <img src="images/sarah.png" alt="Sarah W." class="author-avatar">
+                        <div class="author-info">
+                            <h4>Sarah W.</h4>
+                            <p>Daughter, New York</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">My mother always seemed happy when I called. Heyue told me she was doing well, that her emotional stability had improved. I trusted the data. It gave me permission to focus on my own family.</p>
+                    <div class="testimonial-author">
+                        <img src="images/jennifer.png" alt="Jennifer L." class="author-avatar">
+                        <div class="author-info">
+                            <h4>Jennifer L.</h4>
+                            <p>Daughter, Seattle</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The smart notifications are a game-changer. I only get alerts when something truly matters, not every small fluctuation. It reduced my anxiety by at least half.</p>
+                    <div class="testimonial-author">
+                        <img src="images/michael.png" alt="David K." class="author-avatar">
+                        <div class="author-info">
+                            <h4>David K.</h4>
+                            <p>Son, Chicago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <div class="section-label">Pricing</div>
+            <h2 class="section-title">Care that fits your needs</h2>
+            <p class="section-subtitle">Try Heyue risk-free with our 30-day money-back guarantee.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-name">Essential</div>
+                <div class="pricing-price">$199<span>/month</span></div>
+                <p class="pricing-desc">For families starting their care journey</p>
+                <ul class="pricing-features">
+                    <li>Heyue device included</li>
+                    <li>Proactive companionship</li>
+                    <li>Weekly wellness reports</li>
+                    <li>Basic emotional monitoring</li>
+                    <li>Photo sharing</li>
+                </ul>
+                <a href="#" class="btn-secondary">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Most Popular</div>
+                <div class="pricing-name">Optimal</div>
+                <div class="pricing-price">$299<span>/month</span></div>
+                <p class="pricing-desc">Complete care with advanced features</p>
+                <ul class="pricing-features">
+                    <li>Everything in Essential</li>
+                    <li>Optimal Care Algorithm</li>
+                    <li>Smart notification filtering</li>
+                    <li>Visit time recommendations</li>
+                    <li>Priority support</li>
+                    <li>Family member accounts (up to 5)</li>
+                </ul>
+                <a href="#" class="btn-primary">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-name">Professional</div>
+                <div class="pricing-price">$449<span>/month</span></div>
+                <p class="pricing-desc">For care facilities and healthcare providers</p>
+                <ul class="pricing-features">
+                    <li>Everything in Optimal</li>
+                    <li>Multi-resident dashboard</li>
+                    <li>API access</li>
+                    <li>HIPAA-compliant data export</li>
+                    <li>Dedicated account manager</li>
+                    <li>Custom integrations</li>
+                </ul>
+                <a href="#" class="btn-secondary">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Give her the companion she deserves</h2>
+            <p>Start your 30-day free trial today. No commitment required. Heyue will care for her like family—so you can have peace of mind, wherever you are.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">Start Free Trial</a>
+                <a href="#" class="btn-secondary">Schedule a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">Heyue <span class="logo-chinese">和悦</span></a>
+                <p>Heyue combines advanced AI with deep cultural understanding to provide compassionate care for aging loved ones. Because no one should feel alone.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Product</h4>
+                <a href="#">Features</a>
+                <a href="#">How It Works</a>
+                <a href="#">Pricing</a>
+                <a href="#">For Caregivers</a>
+                <a href="#">For Facilities</a>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Research</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Setup Guide</a>
+                <a href="#">Community</a>
+                <a href="#">API Docs</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Heyue Technologies, Inc. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Settings</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
